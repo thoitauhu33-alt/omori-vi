@@ -7,14 +7,14 @@
             android:title="Chọn thư mục cài đặt game" />
         <EditTextPreference
             android:key="@string/preference_key"
-            android:title="Nhập mã giải mã (Key)"
-            android:dialogTitle="Nhập mã giải mã (Decryption key)"
+            android:title="Nhập key"
+            android:dialogTitle="Nhập key"
             android:selectAllOnFocus="true"
             android:singleLine="true" />
         <SwitchPreference
             android:key="@string/preference_oneloader"
             android:dependency="@string/preference_directory"
-            android:title="Bật OneLoader (Hỗ trợ Mod)"
+            android:title="Bật OneLoader"
             android:defaultValue="false" />
     </PreferenceCategory>
     <PreferenceCategory android:title="Điều khiển &amp; Hiển thị">
@@ -28,9 +28,14 @@
             android:summary="Cho phép chạm trực tiếp lên màn hình game bằng ngón tay"
             android:defaultValue="false" />
         <SwitchPreference
+            android:key="@string/preference_fps_button"
+            android:title="Hiện nút bật/tắt bảng FPS"
+            android:summary="Hiển thị nút FPS nhỏ trên màn hình game (có thể kéo thả &amp; chỉnh cỡ)"
+            android:defaultValue="true" />
+        <SwitchPreference
             android:key="@string/preference_show_fps"
-            android:title="Hiện bộ đếm FPS"
-            android:summary="Tự động hiển thị số khung hình/giây khi vào game"
+            android:title="Tự động hiện bảng FPS"
+            android:summary="Tự bật bảng đếm FPS ngay khi vào game"
             android:defaultValue="false" />
         <SeekBarPreference
             android:key="@string/preference_opacity_pressed"

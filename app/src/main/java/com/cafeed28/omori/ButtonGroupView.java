@@ -42,7 +42,6 @@ public class ButtonGroupView extends GridLayout {
         invalidate();
     }
 
-    // thanks to https://stackoverflow.com/a/23725322/22076815
     @Override
     public boolean onInterceptTouchEvent(MotionEvent event) {
         if (mEditMode) {

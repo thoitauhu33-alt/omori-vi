@@ -9,7 +9,8 @@ public class ControlLayoutManager {
             R.id.grid_dpad,
             R.id.grid_buttons,
             R.id.button_trigger_left,
-            R.id.button_trigger_right
+            R.id.button_trigger_right,
+            R.id.button_fps
     };
 
     public static String getKeyPrefix(int viewId) {
@@ -17,6 +18,7 @@ public class ControlLayoutManager {
         if (viewId == R.id.grid_buttons) return "ctrl_buttons";
         if (viewId == R.id.button_trigger_left) return "ctrl_trigger_left";
         if (viewId == R.id.button_trigger_right) return "ctrl_trigger_right";
+        if (viewId == R.id.button_fps) return "ctrl_fps";
         return "ctrl_" + viewId;
     }
 
@@ -25,6 +27,7 @@ public class ControlLayoutManager {
         if (viewId == R.id.grid_buttons) return "Cụm nút A / B / X / Y";
         if (viewId == R.id.button_trigger_left) return "Nút L";
         if (viewId == R.id.button_trigger_right) return "Nút R";
+        if (viewId == R.id.button_fps) return "Nút bật/tắt FPS";
         return "Nút điều khiển";
     }
 
@@ -38,15 +41,19 @@ public class ControlLayoutManager {
     }
 
     public static void applyScaleToView(View view, int scalePercent) {
+        int clamped = Math.max(50, Math.min(180, scalePercent));
         if (view instanceof ButtonGroupView) {
-            ((ButtonGroupView) view).setScalePercent(scalePercent);
+            ((ButtonGroupView) view).setScalePercent(clamped);
         } else if (view instanceof ButtonView) {
-            ((ButtonView) view).setScalePercent(scalePercent);
+            ((ButtonView) view).setScalePercent(clamped);
+        } else {
+            float factor = clamped / 100f;
+            view.setScaleX(factor);
+            view.setScaleY(factor);
         }
     }
 
     public static void applyLayout(ViewGroup root, SharedPreferences prefs) {
-        // Apply scales first so views measure with their updated sizes
         for (int id : CONTROL_IDS) {
             View v = root.findViewById(id);
             if (v != null) {
@@ -55,7 +62,6 @@ public class ControlLayoutManager {
             }
         }
 
-        // Apply saved positions once layout pass finishes
         root.post(() -> {
             int parentW = root.getWidth();
             int parentH = root.getHeight();

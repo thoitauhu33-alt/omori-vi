@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
@@ -45,6 +46,16 @@ public class GameActivity extends Activity {
             button.setListener(pressed -> mWebView.dispatchButton(entry.getValue(), pressed));
         }
 
+        View fpsButton = findViewById(R.id.button_fps);
+        if (fpsButton != null) {
+            boolean showFpsBtn = preferences.getBoolean(getString(R.string.preference_fps_button), true);
+            fpsButton.setVisibility(showFpsBtn ? View.VISIBLE : View.GONE);
+            fpsButton.setAlpha(Math.max(0.1f, opacityReleased));
+            fpsButton.setOnClickListener(v ->
+                    mWebView.eval("if (window.Graphics && Graphics._toggleFPSCounter) Graphics._toggleFPSCounter();")
+            );
+        }
+
         ViewGroup rootView = (ViewGroup) mWebView.getParent();
         ControlLayoutManager.applyLayout(rootView, preferences);
 
@@ -58,16 +69,16 @@ public class GameActivity extends Activity {
                 .setTitle("Menu")
                 .setItems(menuItems, (d, w) -> {
                     switch (w) {
-                        case 0: // Toggle FPS counter
+                        case 0:
                             mWebView.eval("if (window.Graphics && Graphics._toggleFPSCounter) Graphics._toggleFPSCounter();");
                             break;
-                        case 1: // Toggle touch input
+                        case 1:
                             boolean nextState = !mWebView.isTouchInputEnabled();
                             mWebView.setTouchInputEnabled(nextState);
                             preferences.edit().putBoolean(getString(R.string.preference_touch_input), nextState).apply();
                             Toast.makeText(this, nextState ? "Đã BẬT cảm ứng màn hình" : "Đã TẮT cảm ứng màn hình", Toast.LENGTH_SHORT).show();
                             break;
-                        case 2: // Quit game
+                        case 2:
                             mQuitDialog.show();
                             break;
                     }
@@ -121,6 +132,7 @@ public class GameActivity extends Activity {
         super.onPause();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
         mMenuDialog.show();

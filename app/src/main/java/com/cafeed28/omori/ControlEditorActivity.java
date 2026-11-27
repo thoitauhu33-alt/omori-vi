@@ -3,6 +3,7 @@ package com.cafeed28.omori;
 import android.annotation.SuppressLint;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.MotionEvent;
@@ -31,6 +32,7 @@ public class ControlEditorActivity extends AppCompatActivity {
     private SharedPreferences mPreferences;
 
     private View mSelectedView;
+    private Drawable mSelectedOriginalBg;
     private final Map<Integer, Integer> mScales = new HashMap<>();
     private boolean mUpdatingSeekBar = false;
 
@@ -56,7 +58,6 @@ public class ControlEditorActivity extends AppCompatActivity {
         Button resetBtn = findViewById(R.id.button_reset_layout);
         Button saveBtn = findViewById(R.id.button_save_layout);
 
-        // Make buttons clearly visible while editing
         for (int buttonId : NwCompat.ID_BUTTON_MAPPER.keySet()) {
             ButtonView bv = findViewById(buttonId);
             if (bv != null) {
@@ -90,7 +91,6 @@ public class ControlEditorActivity extends AppCompatActivity {
                 mScaleLabel.setText("Cỡ: " + scale + "%");
                 ControlLayoutManager.applyScaleToView(mSelectedView, scale);
 
-                // Clamp inside screen after resize
                 mSelectedView.post(() -> clampViewInsideParent(mSelectedView));
             }
 
@@ -167,12 +167,13 @@ public class ControlEditorActivity extends AppCompatActivity {
 
     private void selectControl(View view) {
         if (mSelectedView != null) {
-            mSelectedView.setBackground(null);
+            mSelectedView.setBackground(mSelectedOriginalBg);
         }
         mSelectedView = view;
+        mSelectedOriginalBg = view.getBackground();
 
         GradientDrawable highlight = new GradientDrawable();
-        highlight.setColor(Color.TRANSPARENT);
+        highlight.setColor(view.getId() == R.id.button_fps ? Color.parseColor("#88000000") : Color.TRANSPARENT);
         highlight.setStroke(4, Color.parseColor("#4FC3F7"));
         highlight.setCornerRadius(16f);
         mSelectedView.setBackground(highlight);

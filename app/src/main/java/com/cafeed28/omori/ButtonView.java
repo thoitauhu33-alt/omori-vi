@@ -123,7 +123,6 @@ public class ButtonView extends View {
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         if (mPressed) {
-            // drawing as mask
             if (mDrawableContent != null) {
                 mDrawableContent.setTint(Color.BLACK);
                 mDrawableContent.setAlpha(255);
@@ -163,7 +162,6 @@ public class ButtonView extends View {
     @SuppressLint("ClickableViewAccessibility")
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        // touch events handled in ButtonGroupView
         if (getParent() instanceof ButtonGroupView) return true;
 
         int action = event.getAction();

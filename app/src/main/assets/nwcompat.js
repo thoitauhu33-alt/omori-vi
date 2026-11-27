@@ -122,3 +122,21 @@ globalThis.process = {
     platform: "win32",
     browser: true,
 };
+
+// 60 FPS limiter fallback for 90Hz/120Hz displays (mod-safe)
+(function () {
+    const nativeRAF = window.requestAnimationFrame.bind(window);
+    const FRAME_MIN_TIME = 1000 / 62; // ~16.1ms threshold to allow smooth 60fps without 120fps speedup
+    let lastFrameTime = 0;
+
+    window.requestAnimationFrame = function (callback) {
+        return nativeRAF(function step(now) {
+            if (lastFrameTime === 0 || now - lastFrameTime >= FRAME_MIN_TIME) {
+                lastFrameTime = now;
+                callback(now);
+            } else {
+                nativeRAF(step);
+            }
+        });
+    };
+})();

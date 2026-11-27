@@ -1,14 +1,18 @@
 package com.cafeed28.omori;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.AssetManager;
 import android.net.Uri;
 import android.util.AttributeSet;
 import android.util.Log;
+import android.view.Display;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.webkit.ConsoleMessage;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -91,6 +95,42 @@ public class OmoWebView extends WebView {
         settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         settings.setLoadsImagesAutomatically(true);
         settings.setMediaPlaybackRequiresUserGesture(false);
+
+        if (context instanceof Activity) {
+            setFrameRate(((Activity) context).getWindow(), 60);
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    private void setFrameRate(Window window, int frameRate) {
+        try {
+            Display display = window.getWindowManager().getDefaultDisplay();
+            if (display == null || Math.floor(display.getRefreshRate()) == frameRate) {
+                return;
+            }
+
+            Display.Mode currentMode = display.getMode();
+            Display.Mode targetMode = null;
+            for (Display.Mode mode : display.getSupportedModes()) {
+                boolean sameResolution = currentMode.getPhysicalWidth() == mode.getPhysicalWidth()
+                        && currentMode.getPhysicalHeight() == mode.getPhysicalHeight();
+                if (sameResolution && Math.floor(mode.getRefreshRate()) == frameRate) {
+                    targetMode = mode;
+                    break;
+                }
+            }
+
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            if (targetMode != null) {
+                attributes.preferredDisplayModeId = targetMode.getModeId();
+                attributes.preferredRefreshRate = targetMode.getRefreshRate();
+            } else {
+                attributes.preferredRefreshRate = (float) frameRate;
+            }
+            window.setAttributes(attributes);
+        } catch (Exception e) {
+            Debug.i().log(Log.WARN, "Failed to lock display refresh rate to 60Hz: %s", e.toString());
+        }
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -167,17 +207,17 @@ public class OmoWebView extends WebView {
 
             if (BuildConfig.DEBUG) {
                 switch (consoleMessage.messageLevel()) {
-                    case ERROR: // error
+                    case ERROR:
                         Debug.i().log(Log.ERROR, "%s\n  from %s:%s", logLine, consoleMessage.sourceId(), consoleMessage.lineNumber());
                         break;
-                    case WARNING: // warn
+                    case WARNING:
                         Debug.i().log(Log.WARN, logLine);
                         break;
-                    case LOG: // info, log
+                    case LOG:
                         Debug.i().log(Log.INFO, logLine);
                         break;
-                    case TIP: // debug
-                    case DEBUG: // ?
+                    case TIP:
+                    case DEBUG:
                         Debug.i().log(Log.DEBUG, logLine);
                         break;
                 }
