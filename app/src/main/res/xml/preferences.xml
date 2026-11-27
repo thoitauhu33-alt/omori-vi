@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="Cài đặt chung">
+        <Preference
+            android:key="@string/preference_directory"
+            android:title="Chọn thư mục cài đặt game" />
+        <EditTextPreference
+            android:key="@string/preference_key"
+            android:title="Nhập mã giải mã (Key)"
+            android:dialogTitle="Nhập mã giải mã (Decryption key)"
+            android:selectAllOnFocus="true"
+            android:singleLine="true" />
+        <SwitchPreference
+            android:key="@string/preference_oneloader"
+            android:dependency="@string/preference_directory"
+            android:title="Bật OneLoader (Hỗ trợ Mod)"
+            android:defaultValue="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Điều khiển &amp; Hiển thị">
+        <Preference
+            android:key="@string/preference_customize_controls"
+            android:title="Tùy chỉnh nút điều khiển"
+            android:summary="Kéo thả vị trí và chỉnh kích thước từng cụm nút" />
+        <SwitchPreference
+            android:key="@string/preference_touch_input"
+            android:title="Bật cảm ứng màn hình"
+            android:summary="Cho phép chạm trực tiếp lên màn hình game bằng ngón tay"
+            android:defaultValue="false" />
+        <SwitchPreference
+            android:key="@string/preference_show_fps"
+            android:title="Hiện bộ đếm FPS"
+            android:summary="Tự động hiển thị số khung hình/giây khi vào game"
+            android:defaultValue="false" />
+        <SeekBarPreference
+            android:key="@string/preference_opacity_pressed"
+            android:title="Độ mờ nút khi bấm"
+            android:max="100"
+            android:defaultValue="100"
+            app:showSeekBarValue="true" />
+        <SeekBarPreference
+            android:key="@string/preference_opacity_released"
+            android:title="Độ mờ nút khi thả"
+            android:max="100"
+            android:defaultValue="25"
+            app:showSeekBarValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="Gỡ lỗi (Debug)">
+        <Preference
+            android:key="@string/preference_logs"
+            android:title="Lưu nhật ký lỗi (Logs)" />
+        <Preference
+            android:key="@string/preference_logs_clear"
+            android:title="Xóa nhật ký lỗi"
+            android:summary="Cần khởi động lại ứng dụng" />
+    </PreferenceCategory>
+</PreferenceScreen>

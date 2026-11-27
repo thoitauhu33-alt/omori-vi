@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="ButtonView">
+        <attr name="buttonSize" format="dimension" />
+        <attr name="insetFactor" format="integer" />
+
+        <attr name="drawablePressed" format="reference" />
+        <attr name="drawableReleased" format="reference" />
+        <attr name="drawableContent" format="reference" />
+    </declare-styleable>
+</resources>
