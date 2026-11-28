@@ -48,9 +48,8 @@ public class GameActivity extends Activity {
 
         View fpsButton = findViewById(R.id.button_fps);
         if (fpsButton != null) {
-            boolean showFpsBtn = preferences.getBoolean(getString(R.string.preference_fps_button), true);
-            fpsButton.setVisibility(showFpsBtn ? View.VISIBLE : View.GONE);
-            fpsButton.setAlpha(Math.max(0.1f, opacityReleased));
+            fpsButton.setVisibility(View.VISIBLE);
+            fpsButton.setAlpha(opacityReleased);
             fpsButton.setOnClickListener(v ->
                     mWebView.eval("if (window.Graphics && Graphics._toggleFPSCounter) Graphics._toggleFPSCounter();")
             );

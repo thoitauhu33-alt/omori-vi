@@ -39,7 +39,6 @@ public class OmoWebView extends WebView {
     private final String mGameDirectory;
     private final String mKey;
     private final boolean mOneLoader;
-    private final boolean mShowFpsOnStart;
     private boolean mTouchInputEnabled;
 
     public void setOnCloseWindowListener(OnCloseWindowListener l) {
@@ -79,7 +78,6 @@ public class OmoWebView extends WebView {
         mKey = preferences.getString(context.getString(R.string.preference_key), null);
         mOneLoader = preferences.getBoolean(context.getString(R.string.preference_oneloader), false);
         mTouchInputEnabled = preferences.getBoolean(context.getString(R.string.preference_touch_input), false);
-        mShowFpsOnStart = preferences.getBoolean(context.getString(R.string.preference_show_fps), false);
 
         addJavascriptInterface(new NwCompat(this, mDataDirectory, mGameDirectory, mKey), NwCompat.INTERFACE);
 
@@ -183,13 +181,6 @@ public class OmoWebView extends WebView {
             return mPathHandler.handle(path, mOneLoader);
         }
 
-        @Override
-        public void onPageFinished(WebView view, String url) {
-            super.onPageFinished(view, url);
-            if (mShowFpsOnStart) {
-                eval("(function waitFps(){ if (window.Graphics && Graphics._fpsMeter && typeof Graphics._toggleFPSCounter === 'function') { if (!Graphics._fpsMeterToggled) Graphics._toggleFPSCounter(); } else { setTimeout(waitFps, 500); } })();");
-            }
-        }
     }
 
     private class ChromeClient extends WebChromeClient {

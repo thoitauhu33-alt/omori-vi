@@ -7,8 +7,6 @@
     <string name="preference_oneloader">oneloader</string>
     <string name="preference_customize_controls">customize_controls</string>
     <string name="preference_touch_input">touch_input</string>
-    <string name="preference_fps_button">fps_button</string>
-    <string name="preference_show_fps">show_fps</string>
     <string name="preference_opacity_pressed">opacity_pressed</string>
     <string name="preference_opacity_released">opacity_released</string>
     <string name="preference_logs">logs</string>

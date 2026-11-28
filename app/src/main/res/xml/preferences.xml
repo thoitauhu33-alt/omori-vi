@@ -27,16 +27,6 @@
             android:title="Bật cảm ứng màn hình"
             android:summary="Cho phép chạm trực tiếp lên màn hình game bằng ngón tay"
             android:defaultValue="false" />
-        <SwitchPreference
-            android:key="@string/preference_fps_button"
-            android:title="Hiện nút bật/tắt bảng FPS"
-            android:summary="Hiển thị nút FPS nhỏ trên màn hình game (có thể kéo thả &amp; chỉnh cỡ)"
-            android:defaultValue="true" />
-        <SwitchPreference
-            android:key="@string/preference_show_fps"
-            android:title="Tự động hiện bảng FPS"
-            android:summary="Tự bật bảng đếm FPS ngay khi vào game"
-            android:defaultValue="false" />
         <SeekBarPreference
             android:key="@string/preference_opacity_pressed"
             android:title="Độ mờ nút khi bấm"

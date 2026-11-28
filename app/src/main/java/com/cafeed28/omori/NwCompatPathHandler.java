@@ -9,12 +9,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -39,13 +41,53 @@ public class NwCompatPathHandler {
     }
 
     private static String getMimeType(@NonNull String path) {
-        int lastIndexOf = path.lastIndexOf(".");
+        int lastIndexOf = path.lastIndexOf('.');
         String extension = "";
-        if (lastIndexOf != -1) {
-            extension = path.substring(lastIndexOf).toLowerCase();
+        if (lastIndexOf != -1 && lastIndexOf + 1 < path.length()) {
+            extension = path.substring(lastIndexOf + 1).toLowerCase();
         }
-
+        if ("wasm".equals(extension)) {
+            return "application/wasm";
+        }
+        if ("js".equals(extension) || "mjs".equals(extension)) {
+            return "application/javascript";
+        }
         return MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension);
+    }
+
+    private static boolean isModMediaPath(String path) {
+        return path.startsWith("img/")
+                || path.startsWith("audio/")
+                || path.startsWith("movies/")
+                || path.startsWith("fonts/");
+    }
+
+    @Nullable
+    private InputStream handleModOverride(String path) {
+        if (!isModMediaPath(path) || mDirectory == null) return null;
+
+        File modsDir = new File(mDirectory, "mods");
+        File[] entries = modsDir.listFiles();
+        if (entries == null || entries.length == 0) return null;
+
+        Arrays.sort(entries, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
+
+        String[] candidates = new String[] { path, "assets/" + path };
+        for (File entry : entries) {
+            if (!entry.isDirectory()) continue;
+            if ("oneloader".equalsIgnoreCase(entry.getName())) continue;
+
+            for (String rel : candidates) {
+                Path p = Paths.get(entry.getAbsolutePath(), rel);
+                if (Files.isRegularFile(p)) {
+                    try {
+                        return Files.newInputStream(p);
+                    } catch (IOException ignored) {
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     @Nullable
@@ -102,6 +144,7 @@ public class NwCompatPathHandler {
             is = new ByteArrayInputStream("".getBytes(StandardCharsets.UTF_8));
         } else {
             is = handleAsset(path);
+            if (is == null && oneLoader) is = handleModOverride(path);
             if (is == null) is = handleGame(path);
             if (is == null) {
                 Debug.i().log(Log.INFO, "%s: file not found: '%s' ('%s')", TAG, path, mDirectory);
